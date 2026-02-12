@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ciobanu Ștefan - Dispatcher & Account Executive cu 4+ ani experiență în logistică și vânzări. Disponibil imediat.">
+    <title>Prezentare Stefan Ciobanu | CV Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --text: #334155;
+            --text-light: #64748b;
+            --bg: #f8fafc;
+            --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: var(--text); line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Nav */
+        nav { background: var(--white); padding: 16px 0; position: fixed; width: 100%; top: 0; z-index: 100; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.25rem; font-weight: 700; color: var(--text); text-decoration: none; }
+        .logo span { color: var(--primary); }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary); }
+        
+        /* Hero */
+        .hero { padding: 140px 0 80px; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); }
+        .hero-grid { display: grid; grid-template-columns: 1fr 300px; gap: 60px; align-items: center; }
+        .hero h1 { font-size: 3rem; font-weight: 800; line-height: 1.1; margin-bottom: 16px; }
+        .hero h1 span { color: var(--primary); }
+        .hero-tagline { font-size: 1.25rem; color: var(--primary); font-weight: 600; margin-bottom: 20px; }
+        .hero-desc { font-size: 1.1rem; color: var(--text-light); margin-bottom: 32px; max-width: 500px; }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+        .btn { padding: 14px 28px; border-radius: 8px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-secondary { background: white; color: var(--text); border: 2px solid #e2e8f0; }
+        .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+        
+        .hero-stats { display: flex; gap: 32px; }
+        .stat { text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: 800; color: var(--primary); display: block; }
+        .stat-label { font-size: 0.85rem; color: var(--text-light); }
+        
+        .hero-image { position: relative; }
+        .hero-image img { width: 280px; height: 280px; border-radius: 50%; object-fit: cover; border: 4px solid white; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .hero-badge { position: absolute; background: white; padding: 12px 20px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); font-size: 0.9rem; font-weight: 600; }
+        .hero-badge.available { top: 20px; right: -20px; color: #10b981; }
+        .hero-badge.certified { bottom: 40px; left: -30px; color: var(--primary); }
+        
+        /* Section Headers */
+        section { padding: 80px 0; }
+        .section-header { text-align: center; margin-bottom: 48px; }
+        .section-header h2 { font-size: 2rem; font-weight: 700; margin-bottom: 12px; }
+        .section-header h2 span { color: var(--primary); }
+        .section-header p { color: var(--text-light); font-size: 1.1rem; }
+        
+        /* Why Me */
+        .why-me { background: var(--white); }
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+        .why-card { padding: 32px; border-radius: 16px; background: var(--bg); transition: all 0.3s; }
+        .why-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .why-icon { width: 56px; height: 56px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; margin-bottom: 20px; }
+        .why-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; }
+        .why-card p { color: var(--text-light); line-height: 1.7; }
+        .why-card ul { margin-top: 16px; list-style: none; }
+        .why-card li { padding: 8px 0; padding-left: 24px; position: relative; color: var(--text); }
+        .why-card li::before { content: '✓'; position: absolute; left: 0; color: var(--primary); font-weight: 700; }
+        
+        /* Experience */
+        .experience { background: var(--bg); }
+        .exp-item { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 32px; background: white; border-radius: 16px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .exp-date { font-weight: 600; color: var(--primary); font-size: 0.9rem; }
+        .exp-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+        .exp-company { color: var(--text-light); margin-bottom: 12px; font-weight: 500; }
+        .exp-desc { color: var(--text-light); line-height: 1.7; }
+        .exp-achievements { margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+        .exp-achievements span { display: inline-block; background: #dbeafe; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; margin: 4px 8px 4px 0; font-weight: 500; }
+        
+        /* Skills */
+        .skills { background: var(--white); }
+        .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px; }
+        .skill-category h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+        .skill-category h3 i { color: var(--primary); }
+        .skill-item { margin-bottom: 16px; }
+        .skill-header { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.95rem; }
+        .skill-bar { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+        .skill-progress { height: 100%; background: var(--primary); border-radius: 4px; }
+        
+        /* Contact */
+        .contact { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; padding: 100px 0; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+        .contact h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .contact p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 32px; line-height: 1.7; }
+        .contact-info { display: flex; flex-direction: column; gap: 20px; }
+        .contact-item { display: flex; align-items: center; gap: 16px; }
+        .contact-item i { width: 48px; height: 48px; background: rgba(255,255,255,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; }
+        .contact-item a { color: white; text-decoration: none; font-size: 1.1rem; font-weight: 600; }
+        .contact-item a:hover { color: #60a5fa; }
+        .availability-badge { display: inline-flex; align-items: center; gap: 8px; background: #10b981; padding: 12px 24px; border-radius: 50px; font-weight: 600; margin-top: 24px; }
+        .availability-badge::before { content: ''; width: 8px; height: 8px; background: white; border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        
+        .contact-card { background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
+        .contact-card h3 { margin-bottom: 24px; }
+        .contact-card .btn { width: 100%; justify-content: center; margin-bottom: 16px; }
+        
+        /* Footer */
+        footer { background: #020617; color: rgba(255,255,255,0.6); padding: 32px 0; text-align: center; font-size: 0.95rem; }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-image { order: -1; }
+            .hero-image img { width: 200px; height: 200px; }
+            .hero-badge { display: none; }
+            .why-grid { grid-template-columns: 1fr; }
+            .exp-item { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="#" class="logo"><span>Prezentare</span> Stefan Ciobanu</a>
+            <ul class="nav-links">
+                <li><a href="#why-me">De ce eu?</a></li>
+                <li><a href="#experience">Experiență</a></li>
+                <li><a href="#skills">Competențe</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <h1>Bună, sunt <span>Ștefan</span></h1>
+                    <p class="hero-tagline">Transform operațiuni complexe în rezultate profitabile</p>
+                    <p class="hero-desc">Field Account Executive cu 4+ ani experiență în logistică internațională (GEODIS, CNW, FedEx). Aduc rezultate concrete: 120% target depășit, dezvoltare portofoliu B2B, gestionare transporturi FTL/LTL internaționale.</p>
+                    <div class="hero-buttons">
+                        <a href="tel:+40766664244" class="btn btn-primary"><i class="fas fa-phone"></i> Sună acum: 0766 664 244</a>
+                        <a href="mailto:Stefan.cmv98@gmail.com" class="btn btn-secondary"><i class="fas fa-envelope"></i> Trimite email</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">120%</span>
+                            <span class="stat-label">Target depășit</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Contacte LinkedIn</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">4+</span>
+                            <span class="stat-label">Ani experiență</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="images/stefan.jpg" alt="Ciobanu Ștefan">
+                    <div class="hero-badge available"><i class="fas fa-check-circle"></i> Disponibil imediat</div>
+                    <div class="hero-badge certified"><i class="fas fa-certificate"></i> Certificat CRM</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-me" id="why-me">
+        <div class="container">
+            <div class="section-header">
+                <h2>De ce să mă <span>angajezi?</span></h2>
+                <p>Rezultate dovedite, abilități concrete, disponibilitate imediată</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Rezultate Concrete</h3>
+                    <p>La FedEx: 120% target depășit anual, 35% creștere portofoliu, satisfacție clienți 8.9/10. La CNW: 99.2% livrări la timp, -40% timp rezolvare incidente.</p>
+                    <ul>
+                        <li>Rezultate măsurabile încă din prima lună</li>
+                        <li>Optimizare continuă a proceselor</li>
+                        <li>Focus pe ROI și eficiență</li>
+                        <li>500+ contacte LinkedIn în logistică și transport</li>
+                    </ul>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Expertiză Completă</h3>
+                    <p>Experiență ca Field Account Executive la 3 dintre cei mai mari jucători din logistică: GEODIS (top 5 global), FedEx (lider mondial), CNW (time-critical).</p>
+                    <ul>
+                        <li>Vânzări B2B și account management</li>
+                        <li>Logistică FTL/LTL internațională</li>
+                        <li>Negociere contracte corporate</li>
+                    </ul>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Pornesc Imediat</h3>
+                    <p>Fără perioadă de preaviz. Pot începe mâine. Background în Informatică Managerială = învăț rapid orice sistem. Adaptabil remote/hybrid/onsite.</p>
+                    <ul>
+                        <li>Disponibil imediat</li>
+                        <li>Învăț rapid sistemele tale</li>
+                        <li>Flexibil la program și locație</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <h2>Experiență <span>Profesională</span></h2>
+                <p>Parcurs solid de la vânzări la coordonare operațiuni internaționale</p>
+            </div>
+            
+            <div class="exp-item">
+                <div>
+                    <div class="exp-date">Oct 2025 — Ian 2026</div>
+                </div>
+                <div>
+                    <div class="exp-title">Field Account Executive</div>
+                    <div class="exp-company">GEODIS</div>
+                    <div class="exp-desc">GEODIS este unul dintre cei mai mari operatori logistici din lume (top 5 global), prezent în 60+ țări. Am dezvoltat și menținut relații cu clienți B2B corporate, gestionând portofoliul de transporturi FTL și LTL internaționale.</div>
+                    <div class="exp-achievements">
+                        <span>Dezvoltare portofoliu clienți B2B</span>
+                        <span>Gestionare transporturi FTL/LTL</span>
+                        <span>Negociere contracte corporate</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exp-item">
+                <div>
+                    <div class="exp-date">Mart 2025 — Oct 2025</div>
+                </div>
+                <div>
+                    <div class="exp-title">Dispatcher — Transporturi SUA</div>
+                    <div class="exp-company">CNW Courier Network</div>
+                    <div class="exp-desc">Coordonez transporturi urgente internaționale pe ruta SUA-Europa. Gestionez 50+ livrări lunare cu rata de succes 99.2%. Comunic direct cu șoferi, clienți și dispeceri internaționali.</div>
+                    <div class="exp-achievements">
+                        <span>-40% timp rezolvare incidente</span>
+                        <span>99.2% livrări la timp</span>
+                        <span>Suport 24/7</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exp-item">
+                <div>
+                    <div class="exp-date">Ian 2022 — Ian 2025</div>
+                </div>
+                <div>
+                    <div class="exp-title">Field Account Executive</div>
+                    <div class="exp-company">FedEx Express Romania</div>
+                    <div class="exp-desc">Dezvoltare și menținere relații cu clienți B2B. Portofoliu de 50+ clienți activi cu retenție 95%. Implementat sistem follow-up care a crescut satisfacția de la 7.2 la 8.9/10.</div>
+                    <div class="exp-achievements">
+                        <span>120% target anual</span>
+                        <span>+35% creștere portofoliu</span>
+                        <span>Training Amsterdam</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exp-item">
+                <div>
+                    <div class="exp-date">Dec 2021 — Ian 2022</div>
+                </div>
+                <div>
+                    <div class="exp-title">Customer Care Specialist</div>
+                    <div class="exp-company">FedEx Express Romania</div>
+                    <div class="exp-desc">Gestionare reclamații și suport clienți. Rezolvare rapidă a problemelor de livrare. Menținere standarde ridicate de profesionalism.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2>Competențe & <span>Tehnologii</span></h2>
+                <p>Abilități dezvoltate în 4 ani de practică constantă</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-briefcase"></i> Profesionale</h3>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Vânzări B2B</span><span>95%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Logistică internațională</span><span>90%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Gestionare clienți</span><span>95%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Negociere</span><span>90%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-laptop-code"></i> Tehnice</h3>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Microsoft Excel</span><span>90%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>CRM (Salesforce, HubSpot)</span><span>85%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Analiză date</span><span>80%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Engleză (B2/C1)</span><span>90%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div>
+                    <h2>Hai să <span style="color: #60a5fa;">colaborăm</span></h2>
+                    <p>Caut o echipă unde pot aduce valoare reală din prima zi. Fie că ai nevoie de un dispatcher experimentat, un account executive performant sau un manager operațional, sunt pregătit.</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+40766664244">0766 664 244</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:Stefan.cmv98@gmail.com">Stefan.cmv98@gmail.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span style="font-size: 1.1rem;">București (Open to relocate/remote)</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-linkedin"></i>
+                            <span style="font-size: 1.1rem;">500+ contacte în domeniu <a href="https://www.linkedin.com/in/stefanciobanu98" target="_blank" style="color: #60a5fa; text-decoration: underline;">Vezi profilul LinkedIn</a></span>
+                        </div>
+                    </div>
+                    
+                    <div class="availability-badge">
+                        <i class="fas fa-check-circle"></i> Disponibil pentru interviu — Pot începe imediat
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <h3><i class="fas fa-download"></i> Descarcă CV-ul</h3>
+                    <p style="margin-bottom: 24px; opacity: 0.8;">Ia CV-ul meu complet în format PDF pentru a-l distribui departamentului HR.</p>
+                    <a href="Stefan_Ciobanu_CV.pdf" download class="btn btn-primary">
+                        <i class="fas fa-file-pdf"></i> Download CV PDF
+                    </a>
+                    <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);">
+                        <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 8px;">Referință disponibilă:</p>
+                        <p style="font-size: 0.95rem;"><strong>Cornel Bostan</strong> — Manager Vânzări, FedEx<br>0723 399 679</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Ciobanu Ștefan. Construit cu <i class="fas fa-heart" style="color: #ef4444;"></i> pentru următoarea provocare profesională.</p>
+        </div>
+    </footer>
+</body>
+</html>
